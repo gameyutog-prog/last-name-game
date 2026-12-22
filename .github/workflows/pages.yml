@@ -1,0 +1,67 @@
+name: Publish LAST NAME
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'site/**'
+      - '.github/workflows/pages.yml'
+  workflow_dispatch:
+
+concurrency:
+  group: last-name-pages
+  cancel-in-progress: false
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    outputs:
+      publish: ${{ steps.version.outputs.publish }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: version
+        run: |
+          python - <<'PY'
+          import json, os, re
+          from pathlib import Path
+
+          meta = json.loads(Path("site/version.json").read_text())
+          revision = meta["revision"]
+          if type(revision) is not int or revision < 0:
+              raise ValueError("revision must be a non-negative integer")
+          if not re.fullmatch(r"\d{4}\.\d{2}\.\d{2}\.\d+", meta["version"]):
+              raise ValueError("invalid version")
+          publish = revision % 3 == 0
+          with open(os.environ["GITHUB_OUTPUT"], "a") as output:
+              print("publish=" + str(publish).lower(), file=output)
+          print(f"LAST NAME {meta['version']} revision {revision} publish={publish}")
+          PY
+
+  deploy:
+    needs: release
+    if: needs.release.outputs.publish == 'true'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.publish.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: site
+      - name: Deploy
+        id: publish
+        uses: actions/deploy-pages@v4
+      - name: Report the published URL
+        env:
+          PAGE_URL: ${{ steps.publish.outputs.page_url }}
+        run: |
+          version=$(python -c 'import json; print(json.load(open("site/version.json"))["version"])')
+          printf '### LAST NAME v%s\n\n[Play LAST NAME](%s)\n' "$version" "$PAGE_URL" >> "$GITHUB_STEP_SUMMARY"
