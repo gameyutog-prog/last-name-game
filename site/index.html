@@ -1923,7 +1923,7 @@ act1CommandCast=function(){const b=chapter1Game&&chapter1Game.battle;if(!b||!b.c
 const act1CommandCancelBeforeClock=act1CommandCancel;act1CommandCancel=function(){const b=chapter1Game&&chapter1Game.battle;if(b){act1StopCommandClock(b);b.phase='player';}return act1CommandCancelBeforeClock()};
 const act1BattlePanelBeforeClock=act1BattlePanel;act1BattlePanel=function(){act1BattlePanelBeforeClock();const b=chapter1Game&&chapter1Game.battle,p=$('act1Panel');if(!b||!p||!p.classList.contains('battle-panel'))return;const turn=p.querySelector('.battle-turn');if(turn){const labels={'player':'湊のターン','player-input':'術式入力中','player-resolve':'湊の攻撃','enemy-windup':'敵の予兆','enemy-action':'敵の攻撃','enemy-recovery':'次のターン準備'};turn.textContent='TURN '+String(Math.max(1,b.turn||0)).padStart(2,'0')+'　／　'+(labels[b.phase]||'湊のターン');turn.dataset.phase=b.phase||'player'}const intent=p.querySelector('.battle-intent');if(intent){const kind=b.phase==='enemy-windup'?'windup':b.phase==='enemy-action'?'action':b.phase==='enemy-recovery'?'recovery':'ready';intent.dataset.phase=kind;intent.textContent=b.phase==='enemy-windup'?'敵の予兆　／　'+((b.enemyIntent&&b.enemyIntent.label)||'攻撃を構えている')+'　— 防御の準備':b.phase==='enemy-action'?'敵の攻撃　／　'+((b.enemyIntent&&b.enemyIntent.label)||'攻撃が来る'):b.phase==='enemy-recovery'?'敵の行動終了　／　湊の次のターン':('敵の予兆　／　'+((b.enemyIntent&&b.enemyIntent.label)||'行動を観測中'))}const read=p.querySelector('.battle-command-readout');if(read&&b.commandMode){const left=Math.max(0,b.commandDeadline-performance.now());read.dataset.left=(left/1000).toFixed(2)+'s';read.style.setProperty('--clock-left',Math.max(0,Math.min(100,left/(act1CommandWindowSeconds(b)*1000)*100))+'%');read.textContent='S  '+(b.commandLeadPlus?'P  ':'>  ')+(b.commandTokens.length?b.commandTokens.join(' '):'＿')+'　['+b.commandTokens.filter(x=>x!=='+').length+'/10]　'+(b.commandReady?'確定済み':'残り '+(left/1000).toFixed(2)+'秒')+(b.commandError?'　／　'+b.commandError:'');p.querySelectorAll('.battle-command-keys button').forEach(x=>x.disabled=!!b.commandReady)}const help=p.querySelector('.battle-command-help');if(help)help.textContent='Sで開始 → '+act1CommandWindowSeconds(b).toFixed(1)+'秒以内に完成・Enter　／　F火 W水 A風 E地 L光 D影 R雷　／　Pで合成　／　F P F P F＝大火球';if(b.enemyTurnPending){p.classList.add('enemy-turn-pending');for(const x of p.querySelectorAll('button'))x.disabled=true}else p.classList.remove('enemy-turn-pending')};
 const act1EnemyTurnBeforePhasedTimeline=act1EnemyTurn;
-act1EnemyTurn=function(defend){const b=chapter1Game&&chapter1Game.battle;if(!b){act1EnemyTurnBeforePhasedTimeline(defend);return}if(b.enemyTurnPending)return;if(b.hp<=0||b.phase==='victory')return;b.enemyTurnPending=true;b.phaseDefend=!!defend;const token=(b.phaseToken||0)+1;b.phaseToken=token;b.phase='player-resolve';act1BattlePanel();$('act1Panel').classList.add('enemy-turn-pending');for(const x of $('act1Panel').querySelectorAll('button'))x.disabled=true;act1BattleDelay(()=>{if(!chapter1Game||chapter1Game.battle!==b||b.phaseToken!==token)return;const announced=(b.enemyIntent&&b.enemyIntent.label)||'通常攻撃';b.phase='enemy-windup';b.lastAction='intent';window.lastNameEnemyInscriptionStart?.(b);act1BattlePanel();act1BattleDelay(()=>{if(!chapter1Game||chapter1Game.battle!==b||b.phaseToken!==token)return;b.phase='enemy-action';b.lastAction='enemy';act1BattlePanel();act1BattleDelay(()=>{if(!chapter1Game||chapter1Game.battle!==b||b.phaseToken!==token)return;if(!window.lastNameResolveEnemyInscription?.(b,defend))if(!window.lastNameResolveEnemyInscription?.(b,defend))if(!window.lastNameResolveEnemyInscription?.(b,defend))if(!window.lastNameResolveEnemyInscription?.(b,defend))if(!window.lastNameResolveEnemyInscription?.(b,defend))if(!window.lastNameResolveEnemyInscription?.(b,defend))if(!window.lastNameResolveEnemyInscription?.(b,defend))if(!window.lastNameResolveEnemyInscription?.(b,defend))if(!window.lastNameResolveEnemyInscription?.(b,defend))if(!window.lastNameResolveEnemyInscription?.(b,defend))if(!window.lastNameResolveEnemyInscription?.(b,defend))if(!window.lastNameResolveEnemyInscription?.(b,defend))if(!window.lastNameResolveEnemyInscription?.(b,defend))if(!window.lastNameResolveEnemyInscription?.(b,defend))if(!window.lastNameResolveEnemyInscription?.(b,defend))if(!window.lastNameResolveEnemyInscription?.(b,defend))if(!window.lastNameResolveEnemyInscription?.(b,defend))if(!window.lastNameResolveEnemyInscription?.(b,defend))if(!window.lastNameResolveEnemyInscription?.(b,defend))act1EnemyTurnBeforePhasedTimeline(defend);if(!chapter1Game||chapter1Game.battle!==b)return;if(b.hp<=0){b.enemyTurnPending=false;b.phase='victory';act1BattlePanel();return}if(['enemy','heavy','rush','pulse'].includes(b.lastAction))b.log=(b.inscription ? '' : '敵の攻撃：'+announced+'。\n')+b.log;b.phase='enemy-recovery';act1BattlePanel();act1BattleDelay(()=>{if(!chapter1Game||chapter1Game.battle!==b||b.phaseToken!==token)return;b.enemyTurnPending=false;b.phase='player';b.lastAction='idle';b.lastPlayerDamage=0;b.lastEnemyDamage=0;act1BattlePanel();$('act1Panel').classList.remove('enemy-turn-pending')},430)},260)},520)},240)};
+act1EnemyTurn=function(defend){const b=chapter1Game&&chapter1Game.battle;if(!b){act1EnemyTurnBeforePhasedTimeline(defend);return}if(b.enemyTurnPending)return;if(b.hp<=0||b.phase==='victory')return;b.enemyTurnPending=true;b.phaseDefend=!!defend;const token=(b.phaseToken||0)+1;b.phaseToken=token;b.phase='player-resolve';act1BattlePanel();$('act1Panel').classList.add('enemy-turn-pending');for(const x of $('act1Panel').querySelectorAll('button'))x.disabled=true;act1BattleDelay(()=>{if(!chapter1Game||chapter1Game.battle!==b||b.phaseToken!==token)return;const announced=(b.enemyIntent&&b.enemyIntent.label)||'通常攻撃';b.phase='enemy-windup';b.lastAction='intent';window.lastNameEnemyInscriptionStart?.(b);act1BattlePanel();act1BattleDelay(()=>{if(!chapter1Game||chapter1Game.battle!==b||b.phaseToken!==token)return;b.phase='enemy-action';b.lastAction='enemy';act1BattlePanel();act1BattleDelay(()=>{if(!chapter1Game||chapter1Game.battle!==b||b.phaseToken!==token)return;if(!window.lastNameResolveEnemyInscription?.(b,defend))if(!window.lastNameResolveEnemyInscription?.(b,defend))if(!window.lastNameResolveEnemyInscription?.(b,defend))if(!window.lastNameResolveEnemyInscription?.(b,defend))if(!window.lastNameResolveEnemyInscription?.(b,defend))if(!window.lastNameResolveEnemyInscription?.(b,defend))if(!window.lastNameResolveEnemyInscription?.(b,defend))if(!window.lastNameResolveEnemyInscription?.(b,defend))if(!window.lastNameResolveEnemyInscription?.(b,defend))if(!window.lastNameResolveEnemyInscription?.(b,defend))if(!window.lastNameResolveEnemyInscription?.(b,defend))if(!window.lastNameResolveEnemyInscription?.(b,defend))if(!window.lastNameResolveEnemyInscription?.(b,defend))if(!window.lastNameResolveEnemyInscription?.(b,defend))if(!window.lastNameResolveEnemyInscription?.(b,defend))if(!window.lastNameResolveEnemyInscription?.(b,defend))if(!window.lastNameResolveEnemyInscription?.(b,defend))if(!window.lastNameResolveEnemyInscription?.(b,defend))if(!window.lastNameResolveEnemyInscription?.(b,defend))if(!window.lastNameResolveEnemyInscription?.(b,defend))if(!window.lastNameResolveEnemyInscription?.(b,defend))if(!window.lastNameResolveEnemyInscription?.(b,defend))act1EnemyTurnBeforePhasedTimeline(defend);if(!chapter1Game||chapter1Game.battle!==b)return;if(b.hp<=0){b.enemyTurnPending=false;b.phase='victory';act1BattlePanel();return}if(['enemy','heavy','rush','pulse'].includes(b.lastAction))b.log=(b.inscription ? '' : '敵の攻撃：'+announced+'。\n')+b.log;b.phase='enemy-recovery';act1BattlePanel();act1BattleDelay(()=>{if(!chapter1Game||chapter1Game.battle!==b||b.phaseToken!==token)return;b.enemyTurnPending=false;b.phase='player';b.lastAction='idle';b.lastPlayerDamage=0;b.lastEnemyDamage=0;act1BattlePanel();$('act1Panel').classList.remove('enemy-turn-pending')},430)},260)},520)},240)};
 const act1KeydownBeforeStrictWindow=act1Keydown;act1Keydown=function(e){const b=chapter1Game&&chapter1Game.battle;if(b&&!b.commandMode&&!b.enemyTurnPending&&e.key==='2'){e.preventDefault();if(!e.repeat)act1CommandStart();return}if(b&&b.enemyTurnPending){e.preventDefault();return}if(b&&b.commandMode){e.preventDefault();if(e.repeat)return;if(e.key==='Escape'){act1CommandCancel();return}if(e.key==='Backspace'){act1CommandBackspace();return}if(e.key==='Enter'){act1CommandCast();return}if(e.key==='+'||e.key==='='||e.code==='NumpadAdd'||e.key.toUpperCase()==='P'){act1CommandAppend('+');return}if(e.key.toUpperCase()==='J'){act1OpenSpellbook();return}act1CommandAppend(e.key.toUpperCase());return}act1KeydownBeforeStrictWindow(e)};
 const act1AriyaAssistBeforeTurnFix=act1AriyaAssist;act1AriyaAssist=function(){const b=chapter1Game&&chapter1Game.battle;if(b&&b.enemyTurnPending)return;return act1AriyaAssistBeforeTurnFix()};
 const act1BattleActionBeforeTurnFix=act1BattleAction;act1BattleAction=function(action){const b=chapter1Game&&chapter1Game.battle;if(b&&(b.enemyTurnPending||b.commandMode))return;return act1BattleActionBeforeTurnFix(action)};
@@ -5226,7 +5226,7 @@ function createAct1Landscape(regions,links,roadDistance){
 }
 </style><!-- observation-terminal-runtime -->
 <script>
-window.lastNameRelease=Object.freeze({"version":"2026.12.16.7","revision":3});
+window.lastNameRelease=Object.freeze({"version":"2026.12.16.10","revision":6});
 /* Observation instrument: a geographic map of the connected world. */
 (() => {
  const style=document.createElement('style');style.id='observation-instrument';
@@ -11390,6 +11390,7 @@ window.extendFirstChapter=function({scenes,places,maps,line}){
  maps.street.props=[[2,1,'bench'],[8,1,'alarm'],[13,1,'bench'],[6,5,'rail'],[7,5,'rail'],[8,5,'rail']];
  maps.records.props=[[2,2,'terminal'],[8,1,'terminal'],[12,2,'terminal'],[5,5,'bench'],[9,5,'bench']];
  maps.relay.props=[[2,2,'terminal'],[12,2,'alarm'],[6,5,'terminal'],[10,6,'alarm']];
+ const districtLookout={point:'lift',x:4,y:3};
  Object.assign(maps,{
   district:{
    name:'旧市街の北街区',start:[2,7],direction:'up',floor:['#313d47','#38444d'],
@@ -11401,6 +11402,7 @@ window.extendFirstChapter=function({scenes,places,maps,line}){
    gate:{x:8,y:4,after:'lift',first:'gutter',
     beforeFirst:'先に棟の外の雨どいを調べる',afterFirst:'中庭の昇降機の操作盤を調べる'},
    timeLoop:{x:8,y:2,after:'lift'},
+   lookout:districtLookout,
    props:[[2,1,'bench-bag'],[3,2,'bench'],[6,2,'terminal'],[13,5,'bench'],[11,6,'rock']],
    points:[
     mark('district-board',3,6,'避難案内板','住人は高架下の交差点に集合するよう書かれている。最後に避難した部屋を示す欄は、全部空白だ。',
@@ -11408,11 +11410,16 @@ window.extendFirstChapter=function({scenes,places,maps,line}){
     mark('gutter',2,3,'棟の外の雨どい','雨粒が落ちる場所に、湊が小石を置いた。水は小石を避けて下へ流れ続ける。外の時計代わりに使える。'),
      mark('lift',6,4,'切断された昇降機の操作盤','在或が外の水を見張る。棟内の表示が17時43分まで進んだ直後、階の明かりと一緒に17時42分へ戻る。隣の通用門は手で開く。',
      {...requirePoints(['gutter'],'棟の外でも同じ現象が起きるか、雨どいに印を置いておこう。'),sound:'loop',
+      revisit:'観察済み。前に見たときは、棟内の表示が17時43分から17時42分へ戻り、階の明かりも点き直した。棟の外では、小石を避けて雨水は流れ続けた。',
       record:record('北街区の昇降機','操作盤の配線は切断されている。棟内だけ17時42分と昇降機の動きが繰り返される。外に置いた小石の周りでは雨水が流れ続けた。')}),
     mark('district-exit',12,4,'交差点へ続く通り','窓の内側で点き直した明かりは、通りの明かりには移らない。ここから先が、案内板にあった避難先だ。',
      requirePoints(['district-board','lift'],'北街区の避難案内と昇降機を確かめてから、先の交差点へ向かう。')),
     mark('bench-bag',2,1,'ベンチのかばん','ベンチに残されたかばんは、口が開いたままだ。持ち手の擦り切れたところに、布を巻いて縫い留めた跡がある。',
-     {optional:true})
+     {optional:true}),
+    mark('outside-signal',districtLookout.x,districtLookout.y,'在或に外の様子を聞く',
+     '在或「窓の明かりが二度切り替わる間に、雨どいは四度鳴った。時計が17時42分に戻っても、外の雨はそのまま落ちてたよ」',
+     {optional:true,visibleAfter:districtLookout.point,actor:'ariya',
+      record:record('北街区の見張り','在或は窓の明かりが二度切り替わる間に、雨どいの音を四度数えた。棟内の時計が戻ったあとも外の雨は続いた。')})
    ],
    objective:'中庭の内と外を比べ、避難先の交差点へ抜ける'
   },
@@ -12784,7 +12791,7 @@ window.createFirstChapterScore=function(){
   const checkReady=point=>!point.requires?.some(dep=>!done.includes(dep))&&(!point.requiresEvent||state().events[point.requiresEvent]);
   const searchTarget=()=>required.find(point=>isPending(point)&&checkReady(point));
   const targetsHere=()=>{
-   const points=map.points.filter(point=>distance(point,actor)<=1);
+   const points=map.points.filter(point=>pointVisible(point,done)&&distance(point,actor)<=1);
    return points.sort((a,b)=>(Number(done.includes(a.id)||!checkReady(a))-Number(done.includes(b.id)||!checkReady(b)))||distance(a,actor)-distance(b,actor));
   };
   const targetHere=()=>targetsHere()[0];
@@ -12825,7 +12832,10 @@ window.createFirstChapterScore=function(){
    const target=point||targetHere();if(!target||distance(target,actor)>1)return;
    if(target.requires?.some(dep=>!done.includes(dep))){update(target.locked||'先に別の調査地点を確認する。');return;}
    if(target.requiresEvent&&!state().events[target.requiresEvent]){update(target.lockedEvent);return;}
-   if(!done.includes(target.id)){
+   actor.watching=target.id===map.lookout?.point;
+   if(actor.watching)actor.facing=directionFacing(target.x-actor.x,target.y-actor.y);
+   const previouslyInspected=done.includes(target.id);
+   if(!previouslyInspected){
     done.push(target.id);
     if(target.id===map.timeLoop?.after)actor.sceneTime=performance.now();
     if(target.loop){
@@ -12840,7 +12850,7 @@ window.createFirstChapterScore=function(){
     else if(target.id==='switch'||target.id==='lamp'||target.id==='memo')score.accent('power');
     save();
    }
-   update(target.note);
+   update(previouslyInspected?(target.revisit??target.note):target.note);
   }
   function walk(dx,dy){
    recap=false;
@@ -12851,7 +12861,8 @@ window.createFirstChapterScore=function(){
     return false;
    }
    actor.x=x;actor.y=y;
-   actor.facing=dx>0?'right':dx<0?'left':dy>0?'down':'up';
+   actor.watching=false;
+   actor.facing=directionFacing(dx,dy);
    if(atExit()&&!done.includes(exit.signal)){
     state().events[exit.trial]=true;
     [actor.x,actor.y]=map.start;
@@ -12882,7 +12893,7 @@ window.createFirstChapterScore=function(){
    const bounds=canvas.getBoundingClientRect();
    const x=Math.floor((event.clientX-bounds.left)/bounds.width*map.grid[0].length);
    const y=Math.floor((event.clientY-bounds.top)/bounds.height*map.grid.length);
-   const target=map.points.find(t=>t.x===x&&t.y===y);
+   const target=map.points.find(t=>t.x===x&&t.y===y&&pointVisible(t,done));
    if(map.falseFloor?.some(tile=>tile[0]===x&&tile[1]===y)){
     actor.path=[];actor.tapAction=false;
     update('在或「紫の床は昔の通路だ。今もある方に印をつけた。そっちを歩け」');
@@ -12898,6 +12909,7 @@ window.createFirstChapterScore=function(){
     }
    }
    if(actor.gateNotice)update();
+   if(target?.actor&&actor.path.length)actor.path.pop();
    actor.tapAction=target||(exit&&x===exit.x&&y===exit.y&&done.includes(exit.signal)?exit:null);
   };
   update();
@@ -12915,6 +12927,13 @@ window.createFirstChapterScore=function(){
    frame=requestAnimationFrame(animate);
   }
   frame=requestAnimationFrame(animate);
+ }
+ function directionFacing(dx,dy){
+  return dx>0?'right':dx<0?'left':dy>0?'down':'up';
+ }
+ const oppositeFacing={up:'down',down:'up',left:'right',right:'left'};
+ function pointVisible(point,done){
+  return !point.visibleAfter||done.includes(point.visibleAfter);
  }
  const dirs=[[1,0],[-1,0],[0,1],[0,-1]];
  function walkable(map,done,x,y){
@@ -13139,9 +13158,13 @@ window.createFirstChapterScore=function(){
   breaker:'power',lamp:'power',drawer:'papers',ledger:'papers',terminal:'screen',profile:'papers',floor:'power',panel:'power',
   memo:'screen',chalk:'sign',step:'boots',hatch:'door',waymark:'sign',view:'eye'};
  function drawSurveyPoint(point,done,now,guided){
+  if(!pointVisible(point,done))return;
   const x=point.x*tile+25,y=point.y*tile+23,used=done.includes(point.id);
-  if(point.id==='bench-bag'){
-   if(!used){ctx.fillStyle='#d2bf94';ctx.fillRect(x+1,y-16,3,3);}
+  if(point.id==='bench-bag'||point.actor){
+   if(!used){
+    ctx.fillStyle='#d2bf94';
+    ctx.fillRect(x+(point.actor?8:1),y-(point.actor?33:16),3,3);
+   }
    return;
   }
   const locked=point.requires?.some(id=>!done.includes(id))||point.requiresEvent&&!state().events[point.requiresEvent];
@@ -13276,7 +13299,13 @@ window.createFirstChapterScore=function(){
   const sprite=actor.sprite ||= {x:0,y:0,mapActor:true};
   sprite.x=actor.screenX*tile+25;sprite.y=actor.screenY*tile+35;sprite.facing=actor.facing;
   sprite.moving=Math.abs(oldX-actor.screenX)+Math.abs(oldY-actor.screenY)>.04;
-  const companion=companionSprite(map,done,now);
+  let companion=companionSprite(map,done,now);
+  if(map.lookout&&done.includes(map.lookout.point)){
+   companion=actor.lookoutSprite ||= {x:map.lookout.x*tile+34,y:map.lookout.y*tile+40,moving:false};
+   const dx=actor.x-map.lookout.x,dy=actor.y-map.lookout.y;
+   const near=Math.abs(dx)+Math.abs(dy)===1;
+   companion.facing=actor.watching?oppositeFacing[sprite.facing]:near?directionFacing(dx,dy):'right';
+  }
   if(companion&&companion.y<sprite.y)drawPixelAriya(ctx,companion,now/1000);
   drawPixelMinato(ctx,sprite,now/1000);
   if(companion&&companion.y>=sprite.y)drawPixelAriya(ctx,companion,now/1000);
